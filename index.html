@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convra — Privacy Policy</title>
+<meta name="description" content="Privacy Policy for Convra: on-device image format converter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14121F;
+    --ink-soft: #4B4860;
+    --paper: #F7F7FB;
+    --surface: #FFFFFF;
+    --indigo: #4F46E5;
+    --indigo-deep: #312C85;
+    --mist: #E4E4F2;
+    --signal: #16A34A;
+    --signal-soft: #E8F7EE;
+    --radius: 14px;
+    --max: 760px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--indigo-deep); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible {
+    outline: 2.5px solid var(--indigo);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    border-bottom: 1px solid var(--mist);
+    background: var(--surface);
+  }
+  .topbar-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .brand-mark {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--indigo), var(--indigo-deep));
+    flex-shrink: 0;
+  }
+  .topbar-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 56px 24px 8px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--indigo-deep);
+    background: rgba(79,70,229,0.08);
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+    letter-spacing: 0.03em;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 5vw, 2.9rem);
+    margin: 0 0 14px;
+    line-height: 1.08;
+  }
+  .hero p.lede {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    margin: 0 0 8px;
+  }
+
+  /* ---------- Boundary diagram (signature element) ---------- */
+  .boundary-wrap {
+    max-width: var(--max);
+    margin: 40px auto 8px;
+    padding: 0 24px;
+  }
+  .boundary-card {
+    background: var(--surface);
+    border: 1px solid var(--mist);
+    border-radius: 20px;
+    padding: 36px 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .boundary-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-bottom: 22px;
+    letter-spacing: 0.04em;
+  }
+  .boundary-diagram { width: 100%; height: auto; display: block; }
+
+  .boundary-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--mist);
+  }
+  .boundary-caption .item { flex: 1; min-width: 0; }
+  .boundary-caption .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 7px;
+    background: var(--signal);
+  }
+  .boundary-caption .dot.share { background: var(--indigo); }
+  .boundary-caption p {
+    margin: 6px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+  .boundary-caption strong { font-size: 0.86rem; color: var(--ink); }
+
+  @media (max-width: 560px) {
+    .boundary-caption { flex-direction: column; gap: 14px; }
+  }
+
+  /* ---------- Quick summary strip ---------- */
+  .summary {
+    max-width: var(--max);
+    margin: 44px auto 0;
+    padding: 0 24px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+  .summary-card {
+    background: var(--signal-soft);
+    border: 1px solid rgba(22,163,74,0.18);
+    border-radius: var(--radius);
+    padding: 16px 16px;
+  }
+  .summary-card h3 {
+    font-size: 0.94rem;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .summary-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .check {
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* ---------- Content sections ---------- */
+  main {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 64px 24px 40px;
+  }
+  section.doc-section {
+    margin-bottom: 52px;
+    scroll-margin-top: 24px;
+  }
+  section.doc-section .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--indigo-deep);
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 8px;
+  }
+  section.doc-section h2 {
+    font-size: 1.5rem;
+    margin: 0 0 16px;
+  }
+  section.doc-section p { color: var(--ink-soft); margin: 0 0 14px; }
+  section.doc-section p:last-child { margin-bottom: 0; }
+  section.doc-section a { color: var(--indigo-deep); }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 6px;
+    font-size: 0.92rem;
+  }
+  .data-table th, .data-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--mist);
+    vertical-align: top;
+  }
+  .data-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .data-table td.status-none {
+    color: var(--signal);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .data-table td.status-cond {
+    color: var(--indigo-deep);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .never-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .never-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--mist);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 0.93rem;
+    color: var(--ink);
+  }
+  .never-list .x {
+    color: #DC2626;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .callout {
+    background: var(--surface);
+    border-left: 3px solid var(--indigo);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 18px;
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .callout strong { color: var(--ink); }
+
+  .placeholder {
+    background: #FFF8ED;
+    border: 1px dashed #E2B65A;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    color: #7A5B12;
+    margin-top: 14px;
+  }
+  .placeholder .mono { color: #8A6A1A; }
+
+  footer {
+    border-top: 1px solid var(--mist);
+    padding: 32px 24px 48px;
+  }
+  footer .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Convra
+      </div>
+      <span class="topbar-meta">v1.0 · <span id="last-updated">Updated Jul 2026</span></span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="eyebrow mono">PRIVACY POLICY</span>
+    <h1>Your photos never leave your phone.</h1>
+    <p class="lede">
+      Convra converts image formats — JPG, PNG, HEIC, WEBP, PDF, SVG — entirely on your
+      device. This page explains exactly what that means, in plain language first,
+      then in full.
+    </p>
+  </div>
+
+  <div class="boundary-wrap">
+    <div class="boundary-card">
+      <span class="boundary-label mono">HOW A CONVERSION ACTUALLY MOVES THROUGH YOUR DEVICE</span>
+
+      <svg class="boundary-diagram" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagramTitle diagramDesc">
+        <title id="diagramTitle">On-device processing boundary</title>
+        <desc id="diagramDesc">A photo you pick, the conversion process, and the converted file all stay inside a dashed boundary labeled "on this device." Nothing crosses out of that boundary unless you tap Share, shown as a separate solid-line path to an external app icon.</desc>
+
+        <!-- device boundary -->
+        <rect x="16" y="20" width="430" height="170" rx="18" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+        <text x="231" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#312C85" letter-spacing="0.5">ON THIS DEVICE</text>
+
+        <!-- step 1: gallery photo -->
+        <g transform="translate(46,70)">
+          <rect width="76" height="76" rx="14" fill="#FFFFFF" stroke="#E4E4F2" stroke-width="1.5"/>
+          <rect x="16" y="18" width="44" height="34" rx="4" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+          <circle cx="27" cy="30" r="4" fill="#4F46E5"/>
+          <path d="M18 46 L30 34 L40 42 L48 32 L58 46 Z" fill="#4F46E5" opacity="0.6"/>
+          <text x="38" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#4B4860">Photo picked</text>
+        </g>
+
+        <!-- arrow 1 -->
+        <path d="M132 108 L182 108" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- step 2: conversion -->
+        <g transform="translate(192,70)">
+          <rect width="76" height="76" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+          <g transform="translate(38,38)">
+            <circle r="17" fill="none" stroke="#4F46E5" stroke-width="2.2"/>
+            <path d="M-8 0 L8 0 M0 -8 L0 8" stroke="#4F46E5" stroke-width="2.2"/>
+          </g>
+          <text x="38" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#4B4860">Converted locally</text>
+        </g>
+
+        <!-- arrow 2 -->
+        <path d="M278 108 L328 108" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- step 3: output file -->
+        <g transform="translate(338,70)">
+          <rect width="76" height="76" rx="14" fill="#FFFFFF" stroke="#E4E4F2" stroke-width="1.5"/>
+          <path d="M22 18 h22 l10 10 v30 h-32 z" fill="none" stroke="#16A34A" stroke-width="2"/>
+          <path d="M44 18 v10 h10" fill="none" stroke="#16A34A" stroke-width="2"/>
+          <text x="38" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#4B4860">Saved as new file</text>
+        </g>
+
+        <!-- solid share path crossing boundary -->
+        <path d="M446 108 C 500 108, 500 108, 552 108" stroke="#312C85" stroke-width="2" stroke-dasharray="0" marker-end="url(#arrowShare)"/>
+        <text x="500" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#312C85">only if you tap</text>
+        <text x="500" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#312C85" font-weight="600">SHARE</text>
+
+        <!-- external app (outside boundary) -->
+        <g transform="translate(566,70)">
+          <rect width="76" height="76" rx="14" fill="#FFFFFF" stroke="#C7C4E0" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="38" cy="30" r="10" fill="none" stroke="#8B87A8" stroke-width="2"/>
+          <path d="M20 56 q18 -20 36 0" fill="none" stroke="#8B87A8" stroke-width="2"/>
+          <text x="38" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#8B87A8">App you choose</text>
+        </g>
+
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#4F46E5"/>
+          </marker>
+          <marker id="arrowShare" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#312C85"/>
+          </marker>
+        </defs>
+      </svg>
+
+      <div class="boundary-caption">
+        <div class="item">
+          <p><span class="dot"></span><strong>Everything inside the dashed line</strong></p>
+          <p>happens in your phone's memory. No network request, no upload, no background sync.</p>
+        </div>
+        <div class="item">
+          <p><span class="dot share"></span><strong>Everything outside it</strong></p>
+          <p>only happens when you personally tap Share — and you pick which app receives the file.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h3><svg class="check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No photo uploads</h3>
+        <p>Conversion runs on-device. Your images are never sent to us or any server.</p>
+      </div>
+      <div class="summary-card">
+        <h3><svg class="check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No account needed</h3>
+        <p>Open the app and convert. Nothing to sign up for, nothing tied to your identity.</p>
+      </div>
+      <div class="summary-card">
+        <h3><svg class="check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>You control sharing</h3>
+        <p>Convra never shares a file on its own. Sharing only starts when you tap Share.</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <section class="doc-section" id="what-we-do">
+      <span class="tag mono">01 · WHAT CONVRA DOES</span>
+      <h2>How the app actually works</h2>
+      <p>
+        Convra lets you pick a single image from your gallery, using Android's built-in
+        photo picker, and convert it between formats — JPG, PNG, HEIC, WEBP, PDF, and SVG.
+        The conversion is performed by code running inside the app, on your device's
+        processor. The result is written to a new file that stays on your device until
+        you decide what to do with it.
+      </p>
+      <p>
+        If you choose to share a converted file, Convra hands it to Android's native
+        share sheet — the same system dialog every app uses — and you choose which app
+        receives it. Convra has no visibility into what happens after that; it isn't
+        involved once the file leaves through Share.
+      </p>
+    </section>
+
+    <section class="doc-section" id="data-we-collect">
+      <span class="tag mono">02 · WHAT DATA WE COLLECT</span>
+      <h2>Data collection, category by category</h2>
+      <p>This table reflects exactly what's declared in Convra's Google Play Data Safety section — the two should always match.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Category</th><th>Collected?</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Photos &amp; images</td>
+            <td class="status-none">Not collected</td>
+            <td>Read into memory only for the duration of a conversion, then discarded. Never transmitted anywhere.</td>
+          </tr>
+          <tr>
+            <td>Account info / identity</td>
+            <td class="status-none">Not collected</td>
+            <td>Convra has no sign-up, login, or user profile of any kind.</td>
+          </tr>
+          <tr>
+            <td>Precise or approximate location</td>
+            <td class="status-none">Not collected</td>
+            <td>The app never requests location permissions.</td>
+          </tr>
+          <tr>
+            <td>Advertising ID</td>
+            <td class="status-cond">If ads are enabled</td>
+            <td>Used only by the advertising SDK to serve and measure ads, per its own privacy policy — see the Third-Party Services section below.</td>
+          </tr>
+          <tr>
+            <td>App diagnostics / crash logs</td>
+            <td class="status-cond">Basic, anonymized</td>
+            <td>Standard crash and performance diagnostics that help fix bugs. Not linked to your identity.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="placeholder">
+        <span class="mono">EDIT BEFORE PUBLISHING —</span>
+        If Convra ships without ads or crash reporting, delete the corresponding row above and its
+        matching entry in the Play Console Data Safety form. Whatever this table says must equal
+        what's declared there, word for word in substance.
+      </div>
+    </section>
+
+    <section class="doc-section" id="what-we-never-do">
+      <span class="tag mono">03 · WHAT WE NEVER DO</span>
+      <h2>Boundaries we don't cross</h2>
+      <ul class="never-list">
+        <li><span class="x mono">✕</span>We do not upload your photos to any server, ours or a third party's.</li>
+        <li><span class="x mono">✕</span>We do not scan, analyze, or run recognition on the content of your images.</li>
+        <li><span class="x mono">✕</span>We do not build an advertising profile from what you convert.</li>
+        <li><span class="x mono">✕</span>We do not sell or rent personal data to anyone, under any circumstance.</li>
+        <li><span class="x mono">✕</span>We do not share files with any app unless you personally tap Share and pick that app.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="permissions">
+      <span class="tag mono">04 · PERMISSIONS, EXPLAINED</span>
+      <h2>What the app actually asks your phone for</h2>
+      <p>
+        Convra picks images using Android's system Photo Picker, which does not require
+        any storage or media permission — you choose one photo, and the app only ever
+        sees that photo. Sharing a converted file uses Android's native share sheet,
+        which likewise requires no special permission; Convra briefly hands the file a
+        secure reference so your chosen app can read it.
+      </p>
+      <p>
+        In short: Convra does not request broad access to your photo library, contacts,
+        location, microphone, or any other sensitive system permission.
+      </p>
+    </section>
+
+    <section class="doc-section" id="third-party">
+      <span class="tag mono">05 · THIRD-PARTY SERVICES</span>
+      <h2>Services Convra relies on</h2>
+      <p>
+        Convra may use Google AdMob to display ads that support the app's development.
+        AdMob can collect an advertising identifier and basic device information to
+        serve and measure ads, governed by Google's own
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+        This processing is separate from, and unrelated to, how Convra handles your photos.
+      </p>
+      <div class="placeholder">
+        <span class="mono">EDIT BEFORE PUBLISHING —</span>
+        Name every SDK actually integrated (AdMob, AppLovin MAX, Firebase Crashlytics, etc.)
+        and link each one's privacy policy. Remove this section entirely only if Convra
+        ships with zero third-party SDKs.
+      </div>
+    </section>
+
+    <section class="doc-section" id="children">
+      <span class="tag mono">06 · CHILDREN'S PRIVACY</span>
+      <h2>Not directed at children</h2>
+      <p>
+        Convra is not directed at children under 13, and we do not knowingly collect
+        personal data from children. If you believe a child has provided us data,
+        contact us using the details below and we'll address it promptly.
+      </p>
+    </section>
+
+    <section class="doc-section" id="changes">
+      <span class="tag mono">07 · CHANGES TO THIS POLICY</span>
+      <h2>If this policy changes</h2>
+      <p>
+        If Convra's data practices change — a new SDK, a new feature that touches user
+        data — this page will be updated and the "last updated" date at the top will
+        change accordingly. Significant changes will also be reflected in the app's
+        Play Store listing.
+      </p>
+      <div class="callout">
+        <strong>Version history matters here.</strong> Keep this page and the Play Console
+        Data Safety form in lockstep — updating one without the other is one of the most
+        common causes of a review flag.
+      </div>
+    </section>
+
+    <section class="doc-section" id="contact">
+      <span class="tag mono">08 · CONTACT</span>
+      <h2>Questions about this policy</h2>
+      <p>
+        Reach out at <a href="mailto:zeeshandeve2@gmail.com">zeeshandeve2@gmail.com</a>
+        with any questions about how Convra handles data, or to request more information.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Convra — on-device image converter</span>
+      <span class="mono">github.io/convra-privacy</span>
+    </div>
+  </footer>
+
+</body>
+</html>
